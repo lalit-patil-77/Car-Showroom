@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Car Showroom</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <header>
+    <h1>🚗 Premium Wheels</h1>
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search Cars...">
+        
+        <div class="price-filter">
+            <select id="priceSelect" onchange="filterByPrice()">
+                <option value="all">💰 All Prices</option>
+                <option value="under10">Under 10 Lakh</option>
+                <option value="10to20">10 - 20 Lakh</option>
+                <option value="above20">Above 20 Lakh</option>
+            </select>
+        </div>
+
+        <button onclick="openAdminLogin()" class="admin-btn-premium">🔐 Admin Access</button>
+    </div>
+</header>
+
+<div class="offers-ticker">
+    <div class="ticker-text">
+        <span>🚀 Smashing Offer: Exchange Bonus of up to ₹50,000 on all TATA cars!</span>
+        <span>🛡️Free 1-Year Insurance—Only This Week!</span>
+        <span>🔥Limited-Time Offer – Book Today!</span>
+    </div>
+</div>
+<div class="festive-banner" style="margin: 20px; background: linear-gradient(45deg, #1a1a1a, #333); padding: 40px; border-radius: 15px; text-align: center; border: 1px solid #ff9800;">
+    <h2 style="color: #ff9800; font-size: 32px;">🎉 FESTIVE DHAMAKA SALE 🎉</h2>
+    <p style="color: white; font-size: 18px;">Book and get your dream car <b>Flat ₹1,00,000 Off</b> On luxury models!</p>
+    <button onclick="window.location.href='#carContainer'" style="margin-top: 15px; padding: 10px 25px; background: #ff9800; border: none; border-radius: 5px; font-weight: bold; cursor: pointer;">आता चेक करा</button>
+</div>
+
+    <main>
+        <div id="carContainer" class="car-grid">
+            </div>
+    </main>
+
+    <div class="modal" id="adminModal">
+    <div class="modal-box" style="max-width: 500px;">
+        <span class="close" onclick="closeAdmin()">&times;</span>
+        <h2 style="text-align: center; color: #ff9800; margin-bottom: 20px;">👨‍💼 Admin Dashboard</h2>
+        
+        <div id="adminForm" style="display: flex; flex-direction: column; gap: 15px;">
+            <input type="text" id="adminUser" placeholder="Username" style="padding: 12px; border-radius: 5px; border: 1px solid #444; background: #222; color: white;">
+            <input type="password" id="adminPass" placeholder="Password" style="padding: 12px; border-radius: 5px; border: 1px solid #444; background: #222; color: white;">
+            <button onclick="adminLogin()" style="background: #ff9800; color: black; padding: 12px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Login</button>
+            <p id="adminMsg" style="text-align: center; color: red; font-size: 14px;"></p>
+        </div>
+
+        
+    </div>
+</div>
+<div class="modal" id="dashboardModal">
+    <div class="modal-box" style="max-width: 1100px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ff9800; padding-bottom: 10px; margin-bottom: 20px;">
+            <h2 style="color: #ff9800;">🚀 Admin Dashboard</h2>
+            <button onclick="location.reload()" style="background: #dc3545; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold;">Logout</button>
+        </div>
+
+        <h3 style="margin-top: 10px; color: #fff;">🚗 Car Bookings (Book Now)</h3>
+        <div style="overflow-x: auto; background: #1a1a1a; border-radius: 8px; margin-bottom: 25px;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background: #333; color: #ff9800;">
+                        <th style="padding: 12px; text-align: left;">Customer Name</th>
+                        <th style="padding: 12px; text-align: left;">Contact Info</th>
+                        <th style="padding: 12px; text-align: left;">Car Model</th>
+                        <th style="padding: 12px; text-align: left;">Status</th>
+                        <th style="padding: 12px; text-align: left;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="bookingTable"></tbody>
+            </table>
+        </div>
+
+        <div id="stockManager" style="display:none; background: #222; padding: 20px; border-radius: 12px; border: 1px solid #444; margin-bottom: 25px;">
+            <h3 style="color: #ff9800; margin-top: 0; display: flex; align-items: center; gap: 10px;">
+                📦 Inventory Management
+            </h3>
+            
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <select id="adminStockCar" onchange="loadAdminVariants()" style="flex: 1; min-width: 200px; padding: 12px; border-radius: 5px; background: #111; color: white; border: 1px solid #ff9800;">
+                        <option value="">-- Select Car Model --</option>
+                    </select>
+                    
+                    <select id="adminStockVariant" onchange="showVariantDetails()" style="flex: 1; min-width: 200px; padding: 12px; border-radius: 5px; background: #111; color: white; border: 1px solid #ff9800;">
+                        <option value="">-- Select Variant --</option>
+                    </select>
+                </div>
+
+                <div id="adminCarDetailCard" style="display: none; background: #111; padding: 15px; border-radius: 10px; align-items: center; gap: 20px; border: 1px solid #333;">
+                    <img id="adminPreviewImg" src="" style="width: 100px; height: 60px; border-radius: 5px; object-fit: cover; border: 1px solid #444;">
+                    <div style="flex: 1;">
+                        <h4 id="adminPreviewName" style="margin: 0; font-size: 16px; color: #fff;"></h4>
+                        <p style="font-size: 14px; color: #aaa; margin: 5px 0;">Current Stock: <span id="currentStockDisplay" style="color: #00ff88; font-weight: bold;">0</span></p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <input type="number" id="newStockValue" placeholder="Qty" style="width: 80px; padding: 10px; border-radius: 5px; background: #000; color: white; border: 1px solid #555;">
+                        <button onclick="updateStockInSystem()" style="padding: 10px 20px; background: #00ff88; color: black; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; transition: 0.3s;">
+                            UPDATE
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="color: #fff;">🏎️ Test Drive Requests</h3>
+        <div style="overflow-x: auto; background: #1a1a1a; border-radius: 8px;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background: #333; color: #ff9800;">
+                        <th style="padding: 12px; text-align: left;">Customer Name</th>
+                        <th style="padding: 12px; text-align: left;">Contact Info</th>
+                        <th style="padding: 12px; text-align: left;">Car Model</th>
+                        <th style="padding: 12px; text-align: left;">Status</th>
+                        <th style="padding: 12px; text-align: left;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="testDriveTableBody"></tbody>
+            </table>
+        </div>
+        
+        <div style="text-align: right; margin-top: 20px;">
+            <button onclick="document.getElementById('dashboardModal').style.display='none'" style="padding: 10px 20px; background: #444; color: white; border: none; border-radius: 5px; cursor: pointer;">Close Dashboard</button>
+        </div>
+    </div>
+</div>
+
+    <div class="modal" id="carModal">
+        <div class="modal-box">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="carDetailsContent" style="display: flex; flex-wrap: wrap; gap: 20px;">
+                </div>
+        </div>
+    </div>
+
+    <div class="modal" id="compareModal">
+        <div class="modal-box" style="max-width: 900px;">
+            <span class="close" onclick="closeCompare()">&times;</span>
+            <h2 style="text-align: center; color: #ff9800; margin-bottom: 20px;">Car Comparison</h2>
+            <div id="compareContent">
+                </div>
+        </div>
+    </div>
+
+    <div class="modal" id="testDriveModal">
+        <div class="modal-box" style="max-width: 450px;">
+            <span class="close" onclick="document.getElementById('testDriveModal').style.display='none'">&times;</span>
+            <h2 style="text-align: center; color: #ff9800;">Book a Test Drive</h2>
+            <p id="tdCarName" style="text-align: center; font-weight: bold; margin: 10px 0;"></p>
+            <form onsubmit="saveTestDrive(event)" style="display: flex; flex-direction: column; gap: 15px;">
+    <input type="text" id="tdUser" placeholder="Full Name" required style="padding: 10px; background: #222; color: white; border: 1px solid #444;">
+    <input type="tel" id="tdPhone" placeholder="Mobile Number" required style="padding: 10px; background: #222; color: white; border: 1px solid #444;">
+    
+    <div style="display: flex; gap: 10px;">
+        <input type="date" id="tdDate" required style="flex: 1; padding: 10px; background: #222; color: white; border: 1px solid #444;">
+        <select id="tdTime" required style="flex: 1; padding: 10px; background: #222; color: white; border: 1px solid #444;">
+            <option value="">Chose Name</option>
+            <option value="10:00 AM">10:00 AM</option>
+            <option value="12:00 PM">12:00 PM</option>
+            <option value="02:00 PM">02:00 PM</option>
+            <option value="04:00 PM">04:00 PM</option>
+        </select>
+    </div>
+    
+    <button type="submit" style="background: #ff9800; color: black; padding: 12px; border: none; font-weight: bold; cursor: pointer;">BOOK TEST DRIVE</button>
+</form>
+        </div>
+    </div>
+
+   <div class="modal" id="bookingModal">
+  <div class="modal-box" style="max-height: 90vh; overflow-y: auto;">
+    <span class="close" onclick="closeBookingModal()">×</span>
+    <h2 style="text-align: center; color: #ff9800;">🏢 Showroom Booking Form</h2>
+    <p id="bookingCarName" style="text-align: center; font-weight: bold; color: #aaa;"></p>
+
+    <form onsubmit="saveBooking(event)" style="display: flex; flex-direction: column; gap: 10px;">
+        <input type="text" id="bookName" placeholder="Full Name" required style="padding: 10px; background: #222; color: white;">
+        <input type="email" id="bookEmail" placeholder="Email Address" required style="padding: 10px; background: #222; color: white;">
+        
+        <div style="display: flex; gap: 5px;">
+            <input type="tel" id="bookPhone" placeholder="Phone Number" required style="flex: 2; padding: 10px; background: #222; color: white;">
+            <button type="button" onclick="sendOTP()" style="flex: 1; background: #444; color: white; border: none; cursor: pointer;">Send OTP</button>
+        </div>
+        <input type="text" id="bookOTP" placeholder="Enter OTP" required style="padding: 10px; background: #222; color: white;">
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <select id="bookState" onchange="loadDistricts()" required style="padding: 10px; background: #222; color: white;">
+                <option value="">State</option>
+                <option value="Maharashtra">Maharashtra</option>
+            </select>
+            <select id="bookDistrict" required style="padding: 10px; background: #222; color: white;">
+                <option value="">District</option>
+            </select>
+        </div>
+        <input type="text" id="bookCity" placeholder="City" required style="padding: 10px; background: #222; color: white;">
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <select id="bookVariant" required style="padding: 10px; background: #222; color: white; border: 1px solid #ff9800;"></select>
+            <select id="bookColor" required style="padding: 10px; background: #222; color: white;">
+                <option value="White">White</option>
+                <option value="Black">Black</option>
+                <option value="Silver">Silver</option>
+            </select>
+        </div>
+
+        <select id="paymentType" onchange="toggleEMI()" required style="padding: 10px; background: #222; color: #ff9800; font-weight: bold;">
+            <option value="Cash">Payment: Cash</option>
+            <option value="EMI">Payment: EMI (Loan)</option>
+        </select>
+
+        <div id="emiSection" style="display: none; background: #1a1a1a; padding: 15px; border: 1px dashed #ff9800; border-radius: 8px;">
+            <h4 style="color: #ff9800; margin-bottom: 5px;">📊 EMI Calculator</h4>
+            <label style="font-size: 11px;">Down Payment (₹):</label>
+            <input type="number" id="downPayment" value="200000" oninput="calculateEMI()" style="width: 100%; padding: 5px; margin-bottom: 5px; background: #333; color: white; border: none;">
+            <label style="font-size: 11px;">Tenure:</label>
+            <select id="tenure" onchange="calculateEMI()" style="width: 100%; padding: 5px; background: #333; color: white;">
+                <option value="36">3 Years</option>
+                <option value="60" selected>5 Years</option>
+                <option value="84">7 Years</option>
+            </select>
+           <p id="emiResult" style="margin-top: 10px; font-weight: bold; color: #28a745;"></p>
+<div style="width: 200px; margin: 10px auto;">
+    <canvas id="emiChart"></canvas>
+</div>
+        </div>
+
+        <button type="submit" style="background: #ff9800; color: black; padding: 12px; border: none; font-weight: bold; cursor: pointer; margin-top: 10px;">CONFIRM SHOWROOM BOOKING</button>
+    </form>
+  </div>
+</div>
+</div>
+</div>
+</div> 
+
+
+<div class="modal" id="testDriveModal">
+  <div class="modal-box" style="max-width: 400px;">
+    <span class="close" onclick="document.getElementById('testDriveModal').style.display='none'">&times;</span>
+    <h2 style="text-align: center; color: #ff9800;">🏎️ Test Drive Booking</h2>
+    <p id="tdCarNameDisplay" style="text-align: center; color: #aaa;"></p>
+    <form onsubmit="saveTestDrive(event)" style="display: flex; flex-direction: column; gap: 15px;">
+        <input type="text" id="tdUser" placeholder="Full Name" required style="padding: 10px; background: #222; color: white;">
+        <input type="tel" id="tdPhone" placeholder="Phone Number" required style="padding: 10px; background: #222; color: white;">
+        <input type="date" id="tdDate" required style="padding: 10px; background: #222; color: white;">
+        <button type="submit" style="background: #ff9800; padding: 12px; border: none; cursor: pointer;">Confirm Slot</button>
+    </form>
+  </div>
+</div>
+
+
+<div id="floatingCompareBar" class="floating-compare-bar" style="display: none;">
+    <div class="compare-items" id="compareItems">
+        </div>
+    <div class="compare-actions">
+        <button onclick="openCompareModal()" class="btn-view-compare">Compare Now</button>
+        <button onclick="clearCompare()" class="btn-clear-compare">✖</button>
+    </div>
+</div>
+
+
+<a href="https://wa.me/919999999999?text=Hello! I am interested in buying a car from Premium Wheels." 
+   class="whatsapp-float" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" width="35">
+    <span>Chat with Us</span>
+</a>
+
+
+<div id="floatingCompareBar" style="position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.9); padding: 10px 20px; border-radius: 50px; display: none; align-items: center; gap: 15px; border: 2px solid #ff9800; z-index: 999;">
+    <div id="compareItems" style="display: flex; gap: 5px;"></div>
+    <button onclick="clearCompare()" style="background: red; color: white; border: none; border-radius: 50%; width: 25px; height: 25px; cursor: pointer;">×</button>
+</div>
+
+
+<a href="https://wa.me/91YOURNUMBER" target="_blank" style="position: fixed; bottom: 20px; right: 20px; background: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 2px 2px 10px rgba(0,0,0,0.5); z-index: 1000; text-decoration: none;">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" style="width: 35px;">
+</a>
+
+
+
+
+<div class="modal" id="quizModal">
+    <div class="modal-box" style="max-width: 500px; text-align: center; padding: 30px; border: 2px solid #ff9800;">
+        <span class="close" onclick="closeQuiz()">&times;</span>
+        <h2 style="color: #ff9800;">🔍 Find Your Perfect Car</h2>
+        <p style="color: #ccc; margin-bottom: 20px;">फक्त ३ प्रश्नांची उत्तरे द्या आणि तुमची ड्रीम कार मिळवा!</p>
+        
+        <div id="quizContent">
+            <div id="step1">
+                <h4>१. तुमचे बजेट किती आहे?</h4>
+                <div style="display: grid; gap: 10px; margin-top: 15px;">
+                    <button class="quiz-btn" onclick="nextStep(2, 'budget', 'under10')">Under 10 Lakh</button>
+                    <button class="quiz-btn" onclick="nextStep(2, 'budget', '10to20')">10 - 20 Lakh</button>
+                    <button class="quiz-btn" onclick="nextStep(2, 'budget', 'above20')">Above 20 Lakh</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<button onclick="openQuiz()" style="position: fixed; left: 20px; bottom: 20px; background: #ff9800; border: none; padding: 15px; border-radius: 50px; font-weight: bold; cursor: pointer; z-index: 1000; box-shadow: 0 4px 15px rgba(255,152,0,0.4);">
+    🔎 Help Me Choose
+</button>
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>

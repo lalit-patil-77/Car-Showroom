@@ -1,0 +1,305 @@
+:root {
+    --primary: #ff9800;
+    --dark-bg: #0a0a0a;
+    --card-bg: #161616;
+    --text-color: #f1f1f1;
+}
+
+* { box-sizing: border-box; font-family: 'Poppins', sans-serif; margin: 0; padding: 0; }
+
+body { background: var(--dark-bg); color: var(--text-color); overflow-x: hidden; }
+
+/* HEADER */
+header {
+    background: #000; padding: 25px 5%; text-align: center;
+    border-bottom: 2px solid var(--primary); position: sticky; top: 0; z-index: 1000;
+}
+
+header h1 { color: var(--primary); text-transform: uppercase; letter-spacing: 3px; font-size: 2rem; }
+
+.search-bar { display: flex; justify-content: center; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+
+#searchInput {
+    width: 300px; padding: 10px 20px; border-radius: 25px; border: 1px solid #333;
+    background: #111; color: white; outline: none; transition: 0.3s;
+}
+
+#searchInput:focus { border-color: var(--primary); box-shadow: 0 0 10px rgba(255,152,0,0.4); }
+
+/* CAR GRID & SMALL CARDS */
+.car-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px; padding: 40px 5%;
+}
+
+.car-card {
+    background: var(--card-bg); border-radius: 15px; border: 1px solid #222;
+    text-align: center; padding-bottom: 15px; transition: 0.4s ease; overflow: hidden;
+}
+
+.car-card:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+
+.car-card img { width: 100%; height: 140px; object-fit: cover; }
+
+.car-card h3 { margin: 10px 0; font-size: 1.1rem; }
+
+.car-card p { font-size: 14px; color: #888; margin-bottom: 10px; }
+
+.car-card button {
+    padding: 8px 15px; border: none; border-radius: 5px; cursor: pointer;
+    font-size: 12px; font-weight: bold; margin: 2px; transition: 0.3s;
+}
+
+.btn-details { background: var(--primary); color: black; }
+.btn-compare { background: #333; color: white; }
+
+/* MODALS */
+.modal {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.95); z-index: 2000; justify-content: center; align-items: center;
+}
+
+.modal-box {
+    background: #111; border: 1px solid var(--primary); width: 90%; max-width: 900px;
+    padding: 25px; border-radius: 15px; position: relative; animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn { from {opacity: 0; transform: scale(0.9);} to {opacity: 1; transform: scale(1);} }
+
+.close { position: absolute; top: 15px; right: 20px; font-size: 25px; color: var(--primary); cursor: pointer; }
+
+/* TABLE STYLES */
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th { background: #222; color: var(--primary); padding: 12px; text-align: left; font-size: 13px; }
+td { padding: 12px; border-bottom: 1px solid #1a1a1a; font-size: 14px; }
+
+/* Premium Admin Button */
+.admin-btn-premium {
+    background: linear-gradient(135deg, #ff9800 0%, #e65100 100%);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.admin-btn-premium:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 152, 0, 0.5);
+    background: linear-gradient(135deg, #e65100 0%, #ff9800 100%);
+}
+
+/* Price Filter Dropdown */
+#priceSelect {
+    padding: 10px 15px;
+    border-radius: 25px;
+    background: #111;
+    color: #ff9800;
+    border: 1px solid #ff9800;
+    font-weight: bold;
+    cursor: pointer;
+    outline: none;
+    transition: 0.3s;
+}
+
+#priceSelect:hover {
+    background: #ff9800;
+    color: black;
+}
+
+/* Header Flex adjustment */
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: center;
+}
+
+.modal-box {
+    max-height: 90vh; 
+    overflow-y: auto; 
+    background: #111;
+    padding: 25px;
+    border-radius: 15px;
+    position: relative;
+}
+
+#emiSection {
+    background: #1a1a1a;
+    padding: 15px;
+    border: 1px dashed #ff9800;
+    border-radius: 8px;
+    margin-top: 15px;
+    display: none; 
+}
+
+/* --- 1. Scrolling Offers Ticker Style --- */
+.offers-ticker {
+    background: linear-gradient(90deg, #ff9800, #ff5722); /* Orange to Red Gradient */
+    border-bottom: 3px solid #000;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.offers-ticker marquee {
+    font-size: 18px;
+    letter-spacing: 1px;
+    padding: 5px 0;
+    text-transform: uppercase;
+}
+
+/* --- 2. Festive Dhamaka Banner Style --- */
+.festive-banner {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1500&q=80'); /* Car Background */
+    background-size: cover;
+    background-position: center;
+    border: 3px solid #ff9800 !important;
+    box-shadow: 0 0 25px rgba(255, 152, 0, 0.4);
+    animation: glow 2s infinite alternate; 
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 15px rgba(255, 152, 0, 0.3); }
+    to { box-shadow: 0 0 30px rgba(255, 152, 0, 0.7); }
+}
+
+.festive-banner h2 {
+    text-shadow: 2px 2px 10px rgba(255, 152, 0, 0.8);
+    font-family: 'Arial Black', sans-serif;
+}
+
+.festive-banner b {
+    color: #00ff88; /* Neon Green for Discount Amount */
+    font-size: 22px;
+}
+
+.festive-banner button {
+    background: #ff9800;
+    color: #000;
+    font-weight: 900 !important;
+    transition: 0.3s;
+    text-transform: uppercase;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.festive-banner button:hover {
+    background: #fff;
+    transform: scale(1.1);
+    color: #ff9800;
+}
+
+/* WhatsApp Floating Button */
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25d366;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 2px 5px 15px rgba(0,0,0,0.3);
+    z-index: 2000;
+    transition: 0.3s;
+}
+.whatsapp-float:hover { transform: scale(1.1); background-color: #128c7e; }
+
+/* Floating Compare Bar */
+.floating-compare-bar {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.9);
+    padding: 10px 25px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 2px solid #ff9800;
+    z-index: 1500;
+    box-shadow: 0 0 20px rgba(255, 152, 0, 0.4);
+}
+
+.compare-items img {
+    width: 50px;
+    height: 35px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid white;
+    margin-right: 5px;
+}
+
+.btn-view-compare {
+    background: #ff9800;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-clear-compare {
+    background: #ff4444;
+    color: white;
+    border: none;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.quiz-btn {
+    background: #222;
+    color: white;
+    border: 1px solid #444;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 15px;
+}
+
+.quiz-btn:hover {
+    background: #ff9800;
+    color: black;
+    transform: scale(1.02);
+}
+
+.car-card {
+    background: var(--card-bg);
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    transition: 0.3s;
+    border: 1px solid #222;
+    position: relative;
+    width: 280px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.car-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover; 
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+#carContainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    padding: 20px;
+}
